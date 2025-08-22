@@ -1,6 +1,3 @@
-# This workflow will build a Java project with Maven, and cache/restore any dependencies to improve execution time
-# For more info see: https://docs.github.com/en/actions/use-cases-and-examples/building-and-testing/building-and-testing-java-with-maven
-
 name: Java CI/CD Pipeline with Maven
 
 on:
@@ -38,7 +35,6 @@ jobs:
           SONAR_HOST_URL: ${{ secrets.SONAR_HOST_URL }}
         run: mvn -B verify org.sonarsource.scanner.maven:sonar-maven-plugin:sonar -Dsonar.projectKey=Spring-PetClinic -Dsonar.projectName='Spring-PetClinic'
 
-      # This step is optional but shows how you might create an artifact to be used later
       - name: Archive production jar
         uses: actions/upload-artifact@v4
         with:
